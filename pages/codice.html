@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>El Códice de Jinetes | Archivos de Basgiath</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Work+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config (shared) -->
+    <script src="../js/tailwind-config.js"></script>
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #0e0e0e; }
+        ::-webkit-scrollbar-thumb { background: #524000; }
+        .codex-card-title {
+            position: absolute;
+            top: -1.5rem;
+            left: 1.5rem;
+            z-index: 10;
+        }
+        .embers-bg {
+            background-image: radial-gradient(circle at center, rgba(233,195,73,0.05) 0%, transparent 70%);
+        }
+        #mobile-menu-overlay {
+            transition: transform 0.3s ease-in-out, visibility 0.3s;
+        }
+        .drawer-open #mobile-menu-overlay {
+            transform: translateX(0);
+        }
+        .drawer-closed #mobile-menu-overlay {
+            transform: translateX(100%);
+        }
+    </style>
+</head>
+<body class="bg-surface-container-lowest text-on-surface font-body selection:bg-primary-container selection:text-primary overflow-x-hidden pt-[72px]">
+
+<!-- ============================================================
+     BASGIATH ARCHIVES — Shared Navigation
+     Include this block at the top of every <body>
+     ============================================================ -->
+
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 bg-[#0e0e0e]/70 backdrop-blur-xl border-b border-[#2a2a2a]">
+    <div class="flex justify-between items-center px-6 h-16 w-full max-w-none mx-auto">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[#e9c349]">shield</span>
+            <a href="../index.html" class="font-headline font-bold tracking-tighter text-[#e9c349] uppercase text-lg">
+                BASGIATH
+            </a>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-label text-[0.8rem] uppercase text-[#C5A059]">
+            <a href="../index.html"              data-page="index.html"        class="hover:text-[#e9c349] transition-colors whitespace-nowrap">INICIO</a>
+            <a href="barracones.html"            data-page="barracones.html"   class="hover:text-[#e9c349] transition-colors whitespace-nowrap">JINETES</a>
+            <a href="dragones.html"              data-page="dragones.html"     class="hover:text-[#e9c349] transition-colors whitespace-nowrap">DRAGONES</a>
+            <a href="mapa.html"                  data-page="mapa.html"         class="hover:text-[#e9c349] transition-colors whitespace-nowrap">MAPAS</a>
+            <a href="admision.html"              data-page="admision.html"     class="hover:text-[#e9c349] transition-colors whitespace-nowrap">CONVOCATORIA</a>
+            <a href="peaje.html"                 data-page="peaje.html"        class="hover:text-[#e9c349] transition-colors whitespace-nowrap">EL PEAJE</a>
+        </nav>
+
+        <!-- Right icons + Hamburger -->
+        <div class="flex items-center gap-4">
+            <button class="hidden sm:block material-symbols-outlined text-[#e9c349] text-2xl hover:text-white transition-colors">search</button>
+            <button class="material-symbols-outlined text-[#e9c349] text-3xl p-1 active:scale-95 duration-200"
+                    onclick="openMobileMenu()">menu</button>
+        </div>
+
+    </div>
+</header>
+
+<!-- Mobile Overlay -->
+<div class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden-drawer transition-opacity duration-300"
+     id="mobile-menu-overlay"
+     onclick="closeMobileMenu()"></div>
+
+<!-- Mobile Drawer -->
+<div class="fixed inset-y-0 right-0 z-[70] flex flex-col p-8 bg-[#0e0e0e] h-full w-80 rounded-r-sm shadow-[32px_0_64px_rgba(0,0,0,0.5)] hidden-drawer transition-all duration-300 ease-in-out"
+     id="mobile-menu">
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="font-headline italic text-2xl text-[#e9c349]">THE ARCHIVIST</h2>
+        <button class="material-symbols-outlined text-zinc-500" onclick="closeMobileMenu()">close</button>
+    </div>
+    <nav class="flex flex-col gap-2">
+        <a href="../index.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-[#e9c349] font-bold border-l-2 border-[#e9c349] pl-4 hover:bg-zinc-900 transition-all">
+            <span class="material-symbols-outlined text-sm">home</span>
+            <span class="font-label uppercase tracking-widest text-xs">INICIO</span>
+        </a>
+        <a href="barracones.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">military_tech</span>
+            <span class="font-label uppercase tracking-widest text-xs">JINETES</span>
+        </a>
+        <a href="dragones.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">auto_awesome</span>
+            <span class="font-label uppercase tracking-widest text-xs">DRAGONES</span>
+        </a>
+        <a href="mapa.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">map</span>
+            <span class="font-label uppercase tracking-widest text-xs">MAPAS</span>
+        </a>
+        <a href="codice.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">book_5</span>
+            <span class="font-label uppercase tracking-widest text-xs">CÓDICE</span>
+        </a>
+        <a href="entrenamiento.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">sports_martial_arts</span>
+            <span class="font-label uppercase tracking-widest text-xs">ENTRENAMIENTO</span>
+        </a>
+        <a href="admision.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">scroll</span>
+            <span class="font-label uppercase tracking-widest text-xs">CONVOCATORIA</span>
+        </a>
+        <a href="instruccion.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">menu_book</span>
+            <span class="font-label uppercase tracking-widest text-xs">INSTRUCCIÓN</span>
+        </a>
+        <a href="peaje.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">payments</span>
+            <span class="font-label uppercase tracking-widest text-xs">EL PEAJE</span>
+        </a>
+    </nav>
+</div>
+
+
+<!-- Navigation Drawer (Right Side) -->
+<main class="w-full pt-16">
+<!-- Hero Section -->
+
+<!-- Lore Section -->
+<section class="py-20 md:py-32 px-6 md:px-24 bg-surface-container-low embers-bg border-y border-primary/5">
+<div class="max-w-7xl mx-auto flex flex-col md:flex-row-reverse gap-12 md:gap-20 items-center">
+<div class="relative w-full md:w-5/12">
+<div class="absolute -top-4 -left-4 md:-top-6 md:-left-6 w-full h-full border border-primary/30"></div>
+<img alt="Atmospheric illustration of a Scribe working at a desk with parchment and books" class="relative z-10 w-full aspect-[4/5] object-cover grayscale hover:grayscale-0 transition-all duration-1000 shadow-[0_0_50px_rgba(0,0,0,0.5)]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA-jQoPhgfbmVFMP9CgxiI-rEPo6x0xjMzTr5PkY2ytU7cwvH_NC0-TpcauLw-owu_8obsavC35vcho9694wHlXk6iY8ZrICAZuMr8VtIPbdKy4q4ZY_91_-pjy1wzde6nImLlcAlOO8VC4sR3Y9YZY6bUy6A3mAu_003LRNhinSY9eq9YtS0SMrMIl04ebYBur17LLvWIUnX3mfcwJV5BpJ5D6ql2G1f1exe2k3wzZNgtYGZUT15Fta5q1R2w6qhCaZXAfCa1Cei0"/>
+</div>
+<div class="space-y-8 md:space-y-10 w-full md:w-7/12">
+<div class="inline-block px-4 py-1 border border-primary/20 bg-primary/5 font-label text-[10px] uppercase tracking-[0.4em] text-primary mb-2">Sección de Archivos 4</div>
+<h2 class="font-headline text-4xl md:text-6xl text-primary font-bold leading-tight">La Verdad en el Pergamino</h2>
+<div class="space-y-6 md:space-y-8 text-[#f5f5dc] text-lg md:text-xl leading-relaxed font-body font-light opacity-90">
+<p>
+                            En el Colegio de Guerra de Basgiath, la historia no la escriben los vencedores, sino los Escribas. El Códice de Jinetes es el registro definitivo de cada vínculo formado en el Trilla y cada vida perdida en el Guantelete.
+                        </p>
+<p>
+                            Mientras el Cuadrante de Jinetes domina los cielos con fuego y escamas, el Cuadrante de Escribas protege el conocimiento que mantiene a Navarre a salvo. Cada Sello (Signet) manifestado es catalogado, desde la creación de sombras hasta el control del rayo.
+                        </p>
+</div>
+<div class="pt-4 md:pt-8">
+<div class="flex items-center gap-4 md:gap-6 text-primary">
+<span class="h-[1px] w-12 md:w-20 bg-primary/40"></span>
+<span class="font-label uppercase tracking-[0.2em] md:tracking-[0.3em] text-[10px] md:text-xs font-black">UNA MENTE BIEN ARMADA ES TAN PELIGROSA COMO UN DRAGÓN</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Key Figures Section -->
+<section class="py-20 md:py-32 px-6 md:px-24 bg-surface-container-lowest">
+<div class="text-center mb-16 md:mb-24">
+<h2 class="font-headline text-4xl md:text-7xl text-primary font-bold mb-6">Figuras del Trilla</h2>
+<p class="font-label text-on-surface-variant uppercase tracking-[0.3em] md:tracking-[0.5em] text-[10px] md:text-xs">Nombres grabados en las páginas del destino</p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-16 md:gap-12 max-w-7xl mx-auto">
+<!-- Violet -->
+<div class="group relative bg-surface-container-high p-8 pt-12 transition-all hover:bg-surface-container-highest border border-primary/5 hover:border-primary/20">
+<div class="codex-card-title">
+<span class="bg-primary text-on-primary px-6 py-2 font-headline font-bold text-xl shadow-lg">Violet Sorrengail</span>
+</div>
+<img alt="Violet Sorrengail" class="w-full h-80 object-cover mb-8 transition-all duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0ugVSZcFdPcNSksy3apRGKBJUbnvWg3FVHf2RP1Uj3Iqrx4gG-zYfBzUMee9zdk-q6bfIe59y2cdKaSxknHycDYZtM0MP0Hxk9Xyv9g3Yz-ex7_cYi5wMkyiQ-nNm7td3OydDa220OUmm2l9rEyzTIWIXpkF8HYT30t2D5_cb59HtkHoY0ez3ERrL2z-GSBcH9gFbflc4fL2Uf9CXkygc-vgL99WlNJ9aPoxqulZhdgOkVqBG8SEF3N1xTI"/>
+<h4 class="font-label text-primary uppercase tracking-widest text-xs mb-3 font-bold">Descripción</h4>
+<p class="text-on-surface-variant font-body text-base leading-relaxed mb-6">
+                        Mujer joven (20 años), de aspecto frágil pero mirada decidida. Cabello largo que termina en puntas plateadas.
+                    </p>
+<p class="text-primary font-body italic text-base border-t border-primary/10 pt-4">"No moriré hoy."</p>
+</div>
+<!-- Xaden -->
+<div class="group relative bg-surface-container-high p-8 pt-12 transition-all hover:bg-surface-container-highest border border-primary/5 hover:border-primary/20">
+<div class="codex-card-title">
+<span class="bg-primary text-on-primary px-6 py-2 font-headline font-bold text-xl shadow-lg">Xaden Riorson</span>
+</div>
+<img alt="Xaden Riorson" class="w-full h-80 object-cover mb-8 transition-all duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0uhyn7cX9caR2qd0nLXxJ1PSL4ForN-G6zZs4vzq5ZmxEcMJ95189E1gElWFrId6hadJ0edb2UAPdDDVM3XqdaujOs5uvZDluqTHr_mmd3TCx25hwPSWE-ajxDq6qdbQkY8OGV3n1Wi2hvqmLjKbg6yKrjaXaIaC0KpvXs5IbGDuhpL0OXixPFhbyyxuTQCW6x3fR7yc7YkSN7BNw0YK2jCoFG1IRlp3331Ln4Cf1a3MPz2MvL65RbGG6vI"/>
+<h4 class="font-label text-primary uppercase tracking-widest text-xs mb-3 font-bold">Descripción</h4>
+<p class="text-on-surface-variant font-body text-base leading-relaxed mb-6">
+                        Hombre joven, alto, rasgos marcados, piel morena y una cicatriz en la mandíbula. Rodeado de sombras.
+                    </p>
+<p class="text-primary font-body italic text-base border-t border-primary/10 pt-4">"Las sombras no mienten."</p>
+</div>
+<!-- Tairn -->
+<div class="group relative bg-surface-container-high p-8 pt-12 transition-all hover:bg-surface-container-highest border border-primary/5 hover:border-primary/20">
+<div class="codex-card-title">
+<span class="bg-primary text-on-primary px-6 py-2 font-headline font-bold text-xl shadow-lg">Tairn</span>
+</div>
+<img alt="Tairn" class="w-full h-80 object-cover mb-8 transition-all duration-500" src="https://lh3.googleusercontent.com/aida/ADBb0ui2qxqHODF8G8n6Q2HH8mq5F2jd9KAcwv0JjrJ7iCf8SzNUOx1mAqKpPiuK97_LbkR10YHZQGNh5s0MY_NPnKXPRwCZKTKELS_Ze-bOOUUOKwxHcOTclo9GiA28NYDy6vMLMbSoR1VSI0KqjKHw7jd00SBFqM4UJ0pUm-xz-ThipyXtUB9PMfgN9_CgSpRoy0OmmdTqoYCJqxZwaIVHwXVteYB7pNIKcRAD9ovwMKCAoDX0z8MEffsjEpQ"/>
+<h4 class="font-label text-primary uppercase tracking-widest text-xs mb-3 font-bold">Raza: Cola de Daga</h4>
+<p class="text-on-surface-variant font-body text-base leading-relaxed mb-6">Dragón gigante negro, imponente, con escamas negras como la obsidiana y ojos dorados.</p>
+<p class="text-primary font-body italic text-base border-t border-primary/10 pt-4 leading-relaxed">
+                        "Un dragón sin su jinete es una tragedia."
+                    </p>
+</div>
+</div>
+</section>
+<!-- Dragons of Legend (Grid) -->
+<section class="py-20 md:py-32 px-6 md:px-24 bg-surface-container-low border-t border-primary/10">
+<h2 class="font-headline text-4xl md:text-5xl text-primary font-bold mb-16 text-center">Vínculos Sagrados</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 md:gap-10 max-w-7xl mx-auto">
+<div class="bg-surface-container p-8 md:p-10 border border-primary/10 transition-all hover:bg-surface-container-high">
+<h3 class="font-headline text-3xl text-primary mb-6">Sgaeyl</h3>
+<p class="text-base text-on-surface-variant mb-8 leading-relaxed">Letal dragón azul marino de raza Cola de Daga. Vinculada a Xaden Riorson.</p>
+<div class="w-full h-56 bg-[#0e0e0e] flex items-center justify-center overflow-hidden">
+<img alt="Sgaeyl" class="w-full h-full object-cover transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBe7izupBhBEgw8SU1-Kn89u19oPsd5LW8TFee20tbXGngEOGdHp6hs4Q7U1UZsDCspYxg6YL6YpXcz6skEZ1Kjm2j4Gn-YpjBX_WM1yTXbVlNUrE-a4y9TqBYsOSVZAI_IaxO3f0XBF0Zhs1Yv49Kxr4xeGT_A5rBHjCwXq0jjYeAsjxgMdIwPLa8-t541v8O4QnBDrHMuLf150PGd-B89pK5fgVLqncK7n_Qd1hpL60MrifHmMu5zWWp7rYjRmuUP16-a_BX4i5k"/>
+</div>
+</div>
+<div class="bg-surface-container p-8 md:p-10 border border-primary/10 transition-all hover:bg-surface-container-high">
+<h3 class="font-headline text-3xl text-primary mb-6">Andarna</h3>
+<p class="text-base text-on-surface-variant mb-8 leading-relaxed">Pequeña y brillante dragón dorado de raza Cola de Pluma. Segundo vínculo de Violet.</p>
+<div class="w-full h-56 bg-[#0e0e0e] flex items-center justify-center overflow-hidden">
+<img alt="Andarna" class="w-full h-full object-cover transition-all duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBEEewcPkRKQB7eebzVFiSPi7ZzuED2qNXu_f4RDR0PedwzM9s1KYXuoREo79dldqSXu4aOH1-WymkGYEtdXRWYbC2MiRuKrmjAtQIrhQ_2a_8JRcU7q_UclI0t1J9mDeUxifBpasWVqEnfzx6KVM2RZupVtnl5m0oGZTeoCCpA4hkzAIhnEp9Vq9XtfQkLzUKRrGkNX4RcQmTPW8_6ayp5xghyX2FjfcHXyTjov_2HSuxow80rX9Is9SmykZDbqMR8HIjCQeMrgjM"/>
+</div>
+</div>
+<div class="bg-[#920703]/5 p-8 md:p-10 border border-[#920703]/30 flex flex-col justify-center text-center">
+<div class="flex flex-col items-center gap-6 mb-6">
+<span class="material-symbols-outlined text-5xl text-secondary">skull</span>
+<h4 class="font-headline text-3xl md:text-4xl text-secondary">El Tributo</h4>
+</div>
+<p class="text-lg text-on-surface-variant italic leading-relaxed">"La mayoría morirá. Algunos sobrevivirán. Solo los fuertes serán jinetes."</p>
+</div>
+</div>
+<div class="grid grid-cols-2 md:grid-cols-4 gap-4 md:gap-6 mt-16 max-w-7xl mx-auto">
+<div class="bg-surface-container p-6 md:p-8 text-center border border-white/5 hover:border-primary/20 transition-colors">
+<h4 class="font-label text-primary text-2xl md:text-3xl font-black mb-2">I</h4>
+<p class="text-[9px] md:text-[10px] font-label uppercase tracking-widest text-on-surface-variant">Sección Principal</p>
+</div>
+<div class="bg-surface-container p-6 md:p-8 text-center border border-white/5 hover:border-primary/20 transition-colors">
+<h4 class="font-label text-primary text-2xl md:text-3xl font-black mb-2">X</h4>
+<p class="text-[9px] md:text-[10px] font-label uppercase tracking-widest text-on-surface-variant">Jinetes Caídos</p>
+</div>
+<div class="bg-surface-container p-6 md:p-8 text-center border border-white/5 hover:border-primary/20 transition-colors">
+<h4 class="font-label text-primary text-2xl md:text-3xl font-black mb-2">IV</h4>
+<p class="text-[9px] md:text-[10px] font-label uppercase tracking-widest text-on-surface-variant">Cuadrantes</p>
+</div>
+<div class="bg-surface-container p-6 md:p-8 text-center border border-white/5 hover:border-primary/20 transition-colors">
+<h4 class="font-label text-primary text-2xl md:text-3xl font-black mb-2">C</h4>
+<p class="text-[9px] md:text-[10px] font-label uppercase tracking-widest text-on-surface-variant">Dragones Vinculados</p>
+</div>
+</div>
+</section>
+<!-- Footer -->
+<footer class="bg-[#0e0e0e] flex flex-col items-center py-16 md:py-24 px-6 md:px-8 gap-10 md:gap-12 w-full mt-auto border-t border-primary/10">
+<div class="text-xl md:text-3xl font-['Newsreader'] font-black text-[#e9c349] tracking-[0.2em] md:tracking-[0.3em] text-center">COLEGIO DE GUERRA BASGIATH</div>
+<nav class="flex flex-wrap justify-center gap-6 md:gap-12">
+<a class="font-['Noto_Serif'] text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#e5e2e1]/40 hover:text-[#e9c349] transition-all" href="#">Protocolos de Academia</a>
+<a class="font-['Noto_Serif'] text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#e5e2e1]/40 hover:text-[#e9c349] transition-all" href="#">Registro de Jinetes</a>
+<a class="font-['Noto_Serif'] text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#e5e2e1]/40 hover:text-[#e9c349] transition-all" href="#">El Guantelete</a>
+<a class="font-['Noto_Serif'] text-[10px] md:text-xs uppercase tracking-[0.2em] text-[#e5e2e1]/40 hover:text-[#e9c349] transition-all" href="#">Contactar Archivista</a>
+</nav>
+<div class="flex flex-col items-center gap-6">
+<div class="w-32 h-[1px] bg-primary/20"></div>
+<p class="text-center text-[9px] md:text-[10px] tracking-[0.4em] md:tracking-[0.5em] text-[#e5e2e1]/20 max-w-3xl font-label uppercase leading-loose px-4">
+                    © COLEGIO DE GUERRA BASGIATH. PROPIEDAD DEL CUADRANTE DE ESCRIBAS. EL ACCESO NO AUTORIZADO SE PAGA CON EL TRIBUTO.
+                </p>
+</div>
+</footer>
+</main>
+<script>
+    function toggleMobileMenu() {
+        const body = document.body;
+        const overlay = document.getElementById('mobile-menu-overlay');
+        
+        if (body.classList.contains('drawer-closed')) {
+            body.classList.remove('drawer-closed');
+            body.classList.add('drawer-open');
+            overlay.classList.remove('translate-x-full');
+            overlay.classList.add('translate-x-0');
+            body.style.overflow = 'hidden';
+        } else {
+            body.classList.add('drawer-closed');
+            body.classList.remove('drawer-open');
+            overlay.classList.add('translate-x-full');
+            overlay.classList.remove('translate-x-0');
+            body.style.overflow = '';
+        }
+    }
+</script>
+
+    <!-- Shared JS -->
+    <script src="../js/main.js"></script>
+</body>
+</html>

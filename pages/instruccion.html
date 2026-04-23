@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html class="dark" lang="es">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Programa de Instrucción — Basgiath Codex</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,200..800;1,6..72,200..800&family=Noto+Serif:ital,wght@0,100..900;1,100..900&family=Work+Sans:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <!-- Tailwind CDN -->
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Tailwind Config (shared) -->
+    <script src="../js/tailwind-config.js"></script>
+    <!-- Shared CSS -->
+    <link rel="stylesheet" href="../css/main.css">
+    <style>
+.hero-gradient {
+            background: linear-gradient(to bottom, rgba(19, 19, 19, 0) 0%, rgba(19, 19, 19, 0.4) 40%, rgba(19, 19, 19, 0.9) 85%, rgba(19, 19, 19, 1) 100%);
+        }
+        .gold-glow {
+            box-shadow: 0 -1px 0 0 rgba(233, 195, 73, 0.4) inset;
+        }
+        .gothic-logo {
+            font-family: 'Newsreader', serif;
+            font-weight: 800;
+            letter-spacing: -0.05em;
+            font-variant: small-caps;
+        }
+        #mobile-menu.active {
+            transform: translateX(0);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body min-h-screen pt-[72px]">
+
+<!-- ============================================================
+     BASGIATH ARCHIVES — Shared Navigation
+     Include this block at the top of every <body>
+     ============================================================ -->
+
+<!-- Header -->
+<header class="fixed top-0 w-full z-50 bg-[#0e0e0e]/70 backdrop-blur-xl border-b border-[#2a2a2a]">
+    <div class="flex justify-between items-center px-6 h-16 w-full max-w-none mx-auto">
+
+        <!-- Logo -->
+        <div class="flex items-center gap-3">
+            <span class="material-symbols-outlined text-[#e9c349]">shield</span>
+            <a href="../index.html" class="font-headline font-bold tracking-tighter text-[#e9c349] uppercase text-lg">
+                BASGIATH
+            </a>
+        </div>
+
+        <!-- Desktop Nav -->
+        <nav class="hidden md:flex items-center gap-6 lg:gap-8 font-label text-[0.8rem] uppercase text-[#C5A059]">
+            <a href="../index.html"              data-page="index.html"        class="hover:text-[#e9c349] transition-colors whitespace-nowrap">INICIO</a>
+            <a href="barracones.html"            data-page="barracones.html"   class="hover:text-[#e9c349] transition-colors whitespace-nowrap">JINETES</a>
+            <a href="dragones.html"              data-page="dragones.html"     class="hover:text-[#e9c349] transition-colors whitespace-nowrap">DRAGONES</a>
+            <a href="mapa.html"                  data-page="mapa.html"         class="hover:text-[#e9c349] transition-colors whitespace-nowrap">MAPAS</a>
+            <a href="admision.html"              data-page="admision.html"     class="hover:text-[#e9c349] transition-colors whitespace-nowrap">CONVOCATORIA</a>
+            <a href="peaje.html"                 data-page="peaje.html"        class="hover:text-[#e9c349] transition-colors whitespace-nowrap">EL PEAJE</a>
+        </nav>
+
+        <!-- Right icons + Hamburger -->
+        <div class="flex items-center gap-4">
+            <button class="hidden sm:block material-symbols-outlined text-[#e9c349] text-2xl hover:text-white transition-colors">search</button>
+            <button class="material-symbols-outlined text-[#e9c349] text-3xl p-1 active:scale-95 duration-200"
+                    onclick="openMobileMenu()">menu</button>
+        </div>
+
+    </div>
+</header>
+
+<!-- Mobile Overlay -->
+<div class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden-drawer transition-opacity duration-300"
+     id="mobile-menu-overlay"
+     onclick="closeMobileMenu()"></div>
+
+<!-- Mobile Drawer -->
+<div class="fixed inset-y-0 right-0 z-[70] flex flex-col p-8 bg-[#0e0e0e] h-full w-80 rounded-r-sm shadow-[32px_0_64px_rgba(0,0,0,0.5)] hidden-drawer transition-all duration-300 ease-in-out"
+     id="mobile-menu">
+    <div class="flex justify-between items-center mb-8">
+        <h2 class="font-headline italic text-2xl text-[#e9c349]">THE ARCHIVIST</h2>
+        <button class="material-symbols-outlined text-zinc-500" onclick="closeMobileMenu()">close</button>
+    </div>
+    <nav class="flex flex-col gap-2">
+        <a href="../index.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-[#e9c349] font-bold border-l-2 border-[#e9c349] pl-4 hover:bg-zinc-900 transition-all">
+            <span class="material-symbols-outlined text-sm">home</span>
+            <span class="font-label uppercase tracking-widest text-xs">INICIO</span>
+        </a>
+        <a href="barracones.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">military_tech</span>
+            <span class="font-label uppercase tracking-widest text-xs">JINETES</span>
+        </a>
+        <a href="dragones.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">auto_awesome</span>
+            <span class="font-label uppercase tracking-widest text-xs">DRAGONES</span>
+        </a>
+        <a href="mapa.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">map</span>
+            <span class="font-label uppercase tracking-widest text-xs">MAPAS</span>
+        </a>
+        <a href="codice.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">book_5</span>
+            <span class="font-label uppercase tracking-widest text-xs">CÓDICE</span>
+        </a>
+        <a href="entrenamiento.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">sports_martial_arts</span>
+            <span class="font-label uppercase tracking-widest text-xs">ENTRENAMIENTO</span>
+        </a>
+        <a href="admision.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">scroll</span>
+            <span class="font-label uppercase tracking-widest text-xs">CONVOCATORIA</span>
+        </a>
+        <a href="instruccion.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">menu_book</span>
+            <span class="font-label uppercase tracking-widest text-xs">INSTRUCCIÓN</span>
+        </a>
+        <a href="peaje.html" onclick="closeMobileMenu()"
+           class="flex items-center gap-4 py-3 text-zinc-500 pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all">
+            <span class="material-symbols-outlined text-sm">payments</span>
+            <span class="font-label uppercase tracking-widest text-xs">EL PEAJE</span>
+        </a>
+    </nav>
+</div>
+
+
+<!-- TopAppBar -->
+
+<!-- NavigationDrawer -->
+<main class="relative pb-32 pt-16">
+<!-- Hero Section -->
+<section class="relative h-[819px] flex items-end overflow-hidden">
+<div class="absolute inset-0 z-0">
+<img alt="Epic and dangerous high fantasy fortress of Basgiath, ancient black stone castle with gothic spires perched precariously on top of a jagged, dark mountain peak." class="w-full h-full object-cover object-center grayscale-[0.2] contrast-110" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCdLoyOGJNLJJ_y1sarb9xJVbUqkzDhWxVzhxaK0EsaKihMnqoRnk3OB-ciPzG2IvBCjyRpK53pgUaQMCuM166KwHwckpO4K_m19zyIKNfqepXmvWQDSKCkQWb7vMyMIsOnhwwDfeW1TwC7Dj4xF-81dnNyZfDSs42DF9sbHsbczZrfogsx1fPSvOx0yPvYcX28_0UBLoEo7LWQziedNbd4PwefmugiRLCrhxR2y26ULmtBfcXs3OB9e1qbVqZ3_x4MIZNIZSvmuk8"/>
+<div class="absolute inset-0 hero-gradient"></div>
+</div>
+<div class="relative z-10 w-full max-w-7xl mx-auto px-6 pb-20">
+<div class="max-w-3xl">
+<span class="font-label text-primary text-xs tracking-[0.3em] uppercase mb-4 block">Estatus: Recluta de Primer Año</span>
+<h1 class="font-headline text-5xl md:text-7xl lg:text-8xl text-on-background leading-none mb-6">
+                    PROGRAMA DE INSTRUCCIÓN DE JINETES
+                </h1>
+<p class="font-body text-xl md:text-2xl text-on-surface-variant max-w-2xl italic border-l-2 border-secondary-container pl-6 py-2">
+                    "Solo los fuertes sobreviven al peaje. Tu entrenamiento comienza aquí."
+                </p>
+</div>
+</div>
+</section>
+<!-- Tactical Grid Section -->
+<section class="max-w-7xl mx-auto px-6 -mt-10 relative z-20">
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+<!-- Module 1 -->
+<div class="bg-surface-container-high p-8 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 font-headline text-6xl select-none group-hover:opacity-20 transition-opacity">01</div>
+<div>
+<span class="material-symbols-outlined text-primary text-3xl mb-6">air</span>
+<h3 class="font-headline text-3xl text-on-background mb-4">Vuelo Inicial</h3>
+<p class="font-body text-on-surface-variant leading-relaxed mb-8">
+                        Domina el vínculo y las corrientes de aire sobre el Valle. Entiende la aerodinámica del dragón y la resistencia del jinete.
+                    </p>
+</div>
+</div>
+<!-- Module 2 -->
+<div class="bg-surface-container-high p-8 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 font-headline text-6xl select-none group-hover:opacity-20 transition-opacity">02</div>
+<div>
+<span class="material-symbols-outlined text-primary text-3xl mb-6">swords</span>
+<h3 class="font-headline text-3xl text-on-background mb-4">Tácticas de Combate</h3>
+<p class="font-body text-on-surface-variant leading-relaxed mb-8">
+                        Estrategias de guerra y combate cuerpo a cuerpo para jinetes. El cuadrante no perdona la debilidad técnica.
+                    </p>
+</div>
+</div>
+<!-- Module 3 -->
+<div class="bg-surface-container-high p-8 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 font-headline text-6xl select-none group-hover:opacity-20 transition-opacity">03</div>
+<div>
+<span class="material-symbols-outlined text-primary text-3xl mb-6">bolt</span>
+<h3 class="font-headline text-3xl text-on-background mb-4">Estudio de Sellos</h3>
+<p class="font-body text-on-surface-variant leading-relaxed mb-8">
+                        Canalización de poder y manifestación de habilidades únicas. Controla la tormenta antes de que te consuma.
+                    </p>
+</div>
+</div>
+<!-- Module 4 -->
+<div class="bg-surface-container-high p-8 flex flex-col justify-between relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 font-headline text-6xl select-none group-hover:opacity-20 transition-opacity">04</div>
+<div>
+<span class="material-symbols-outlined text-primary text-3xl mb-6">menu_book</span>
+<h3 class="font-headline text-3xl text-on-background mb-4">Protocolos del Códice</h3>
+<p class="font-body text-on-surface-variant leading-relaxed mb-8">
+                        Leyes inquebrantables y jerarquía del Cuadrante. Un jinete sin disciplina es un cadáver en el campo de batalla.
+                    </p>
+</div>
+</div>
+<!-- Module 5 -->
+<div class="bg-surface-container-high p-8 flex flex-col justify-between relative overflow-hidden group lg:col-span-2">
+<div class="absolute top-0 right-0 p-4 opacity-10 font-headline text-6xl select-none group-hover:opacity-20 transition-opacity">05</div>
+<div class="flex flex-col md:flex-row gap-8">
+<div class="md:w-1/3">
+<span class="material-symbols-outlined text-secondary text-3xl mb-6">skull</span>
+<h3 class="font-headline text-3xl text-on-background mb-4">Supervivencia en el Parapeto</h3>
+<p class="font-label text-xs text-secondary uppercase tracking-widest mb-4">Riesgo Crítico</p>
+</div>
+<div class="md:w-2/3">
+<p class="font-body text-on-surface-variant leading-relaxed mb-8">
+                            Ningún arnés, ninguna red... solo tu voluntad contra el abismo. El 15% de los candidatos fallan aquí.
+                        </p>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Archivist's Quote / Decoration -->
+<section class="max-w-7xl mx-auto px-6 mt-32 mb-16 text-center">
+<div class="inline-block relative">
+<span class="font-headline text-8xl opacity-[0.03] absolute -top-12 left-1/2 -translate-x-1/2 select-none">Mors Vincit Omnia</span>
+<p class="font-label text-zinc-500 text-[10px] tracking-[0.5em] uppercase">Documento Reservado - Cuadrante de Jinetes</p>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<script>
+    const menuBtn = document.getElementById('menu-btn');
+    const closeBtn = document.getElementById('close-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+
+    menuBtn.addEventListener('click', () => {
+        mobileMenu.classList.remove('translate-x-full');
+        document.body.style.overflow = 'hidden';
+    });
+
+    closeBtn.addEventListener('click', () => {
+        mobileMenu.classList.add('translate-x-full');
+        document.body.style.overflow = 'auto';
+    });
+
+    // Close menu on link click
+    mobileMenu.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', () => {
+            mobileMenu.classList.add('translate-x-full');
+            document.body.style.overflow = 'auto';
+        });
+    });
+</script>
+
+    <!-- Shared JS -->
+    <script src="../js/main.js"></script>
+</body>
+</html>
