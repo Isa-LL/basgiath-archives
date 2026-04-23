@@ -149,56 +149,6 @@ body {
 </div>
 
 
-<!-- TopAppBar -->
-
-<!-- Mobile Navigation Drawer Overlay -->
-<div class="fixed inset-0 bg-black/60 backdrop-blur-sm z-[60] hidden transition-opacity duration-300" id="drawer-overlay"></div>
-<!-- Mobile Navigation Drawer -->
-<aside class="fixed inset-y-0 right-0 z-[70] h-full w-80 bg-[#0e0e0e] shadow-[32px_0_64px_rgba(0,0,0,0.5)] translate-x-full transition-all duration-300 ease-in-out flex flex-col p-8" id="mobile-drawer">
-<div class="flex justify-between items-center mb-8">
-<span class="font-headline italic text-2xl font-black text-[#e9c349]">THE ARCHIVIST</span>
-<button class="p-2 text-[#e9c349]" id="drawer-close">
-<span class="material-symbols-outlined text-3xl">close</span>
-</button>
-</div>
-<nav class="flex flex-col gap-y-4">
-<a class="flex items-center gap-4 py-3 text-zinc-500 font-label uppercase tracking-widest text-xs pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all" href="#">
-<span class="material-symbols-outlined text-xl">home</span>
-<span>INICIO</span>
-</a>
-<a class="flex items-center gap-4 py-3 text-zinc-500 font-label uppercase tracking-widest text-xs pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all" href="#">
-<span class="material-symbols-outlined text-xl">military_tech</span>
-<span>JINETES</span>
-</a>
-<a class="flex items-center gap-4 py-3 text-zinc-500 font-label uppercase tracking-widest text-xs pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all" href="#">
-<span class="material-symbols-outlined text-xl">auto_awesome</span>
-<span>DRAGONES</span>
-</a>
-<a class="flex items-center gap-4 py-3 text-zinc-500 font-label uppercase tracking-widest text-xs pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all" href="#">
-<span class="material-symbols-outlined text-xl">map</span>
-<span>MAPAS</span>
-</a>
-<a class="flex items-center gap-4 py-3 text-[#e9c349] font-label uppercase tracking-widest text-xs pl-4 font-bold border-l-2 border-[#e9c349] bg-zinc-900 transition-all" href="#">
-<span class="material-symbols-outlined text-xl">scroll</span>
-<span>CONVOCATORIA</span>
-</a>
-<a class="flex items-center gap-4 py-3 text-zinc-500 font-label uppercase tracking-widest text-xs pl-4 hover:bg-zinc-900 hover:text-[#e9c349] transition-all" href="#">
-<span class="material-symbols-outlined text-xl">payments</span>
-<span>EL PEAJE</span>
-</a>
-</nav>
-<div class="mt-auto border-t border-white/5 pt-8 grid grid-cols-2 gap-4">
-<button class="flex flex-col items-center p-4 text-zinc-400 hover:text-[#e9c349] transition-colors">
-<span class="material-symbols-outlined">search</span>
-<span class="text-[10px] font-label uppercase mt-1">Buscar</span>
-</button>
-<button class="flex flex-col items-center p-4 text-zinc-400 hover:text-[#e9c349] transition-colors">
-<span class="material-symbols-outlined">person</span>
-<span class="text-[10px] font-label uppercase mt-1">Perfil</span>
-</button>
-</div>
-</aside>
-<!-- Main Content Canvas -->
 <main class="pt-16 min-h-[1024px]">
 <!-- Hero Section -->
 <section class="relative h-[716px] flex items-center justify-center overflow-hidden">
@@ -343,7 +293,6 @@ body {
 </div>
 </footer>
 </main>
-<!-- Mobile Bottom Nav -->
 <script>
         const drawerOpen = document.getElementById('drawer-open');
         const drawerClose = document.getElementById('drawer-close');
