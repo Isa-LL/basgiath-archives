@@ -57,11 +57,13 @@
 <!-- Mobile Overlay -->
 <div class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden-drawer transition-opacity duration-300"
      id="mobile-menu-overlay"
+     style="display:none"
      onclick="closeMobileMenu()"></div>
 
 <!-- Mobile Drawer -->
 <div class="fixed inset-y-0 right-0 z-[70] flex flex-col p-8 bg-[#0e0e0e] h-full w-80 rounded-r-sm shadow-[32px_0_64px_rgba(0,0,0,0.5)] hidden-drawer transition-all duration-300 ease-in-out"
-     id="mobile-menu">
+     id="mobile-menu"
+     style="transform:translateX(100%);opacity:0;pointer-events:none">
     <div class="flex justify-between items-center mb-8">
         <h2 class="font-headline italic text-2xl text-[#e9c349]">THE ARCHIVIST</h2>
         <button class="material-symbols-outlined text-zinc-500" onclick="closeMobileMenu()">close</button>

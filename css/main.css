@@ -112,3 +112,17 @@
 .flame-flicker {
     animation: flicker 3s ease-in-out infinite;
 }
+
+/* ── Mobile Menu: guaranteed hidden state ─────────────────────────
+   Using both CSS class AND inline styles (set by JS) as double safety.
+   This prevents the overlay from bleeding through when CSS loads late. */
+#mobile-menu-overlay.hidden-drawer {
+    display: none !important;
+    pointer-events: none !important;
+}
+
+#mobile-menu.hidden-drawer {
+    transform: translateX(100%) !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+}
